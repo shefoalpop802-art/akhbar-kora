@@ -32,11 +32,16 @@ function mapItem(a) {
   };
 }
 
+function hasNonFootballMarker(text) {
+  for (var i = 0; i < NON_FOOTBALL_MARKERS.length; i++) {
+    if (text.indexOf(NON_FOOTBALL_MARKERS[i]) !== -1) return true;
+  }
+  return false;
+}
+
 function isFootball(a) {
   var text = ((a.title || '') + ' ' + (a.summary || ''));
-  for (var i = 0; i < NON_FOOTBALL_MARKERS.length; i++) {
-    if (text.indexOf(NON_FOOTBALL_MARKERS[i]) !== -1) return false;
-  }
+  if (hasNonFootballMarker(text)) return false;
   for (var j = 0; j < FOOTBALL_MARKERS.length; j++) {
     if (text.indexOf(FOOTBALL_MARKERS[j]) !== -1) return true;
   }
@@ -65,7 +70,11 @@ module.exports = async function handler(req, res) {
     var sportsItems = (results[0].data || []).filter(allowed).filter(isFootball);
     var topicItems = [];
     for (var i = 1; i < results.length; i++) {
-      topicItems = topicItems.concat((results[i].data || []).filter(allowed));
+      // Topic feeds are football-curated but not pure (a FIFA topic item can be
+      // show jumping if FIFA is mentioned), so the exclusion list applies to them too.
+      topicItems = topicItems.concat((results[i].data || []).filter(allowed).filter(function (a) {
+        return !hasNonFootballMarker((a.title || '') + ' ' + (a.summary || ''));
+      }));
     }
     var seen = {};
     var merged = topicItems.concat(sportsItems).filter(function (a) {
