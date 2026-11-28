@@ -94,6 +94,7 @@
   .topstory p{margin:0;color:var(--muted);font-size:15px}
   .score-big{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--surface2);border-radius:12px;padding:10px 14px;font-weight:800;flex-wrap:wrap}
   .score-big .num{font-size:26px;font-weight:900;color:var(--green);direction:ltr;unicode-bidi:isolate}
+  .score-big .side{white-space:nowrap}
 
   /* News grid */
   .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
@@ -264,9 +265,9 @@
       </article>
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">دوري أبطال أفريقيا</span> السبت 28 نوفمبر · 8:30 م<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
+          <span class="meta"><span class="tag">دوري أبطال أفريقيا</span> السبت 28 نوفمبر · 8:28 م<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>مولودية الجزائر يخطف فوزًا ثمينًا من أرض يانج أفريكانز بهدف بايزيد</h3>
-          <div class="score-big"><span>يانج أفريكانز</span><span class="num">0</span><span>-</span><span class="num">1</span><span>مولودية الجزائر</span><span class="ft">انتهت · الجولة 1 — المجموعة الثانية</span></div>
+          <div class="score-big"><span class="side">يانج أفريكانز <span class="num">0</span></span><span>-</span><span class="side"><span class="num">1</span> مولودية الجزائر</span><span class="ft">انتهت · الجولة 1 — المجموعة الثانية</span></div>
           <p>مولودية الجزائر رجع من تنزانيا بثلاث نقط غالية بعد فوزه على يانج أفريكانز بهدف دون رد في افتتاح دور المجموعات لدوري أبطال أفريقيا. بايزيد سجّل هدف الماتش الوحيد في الدقايق الأخيرة ليمنح المولودية بداية مثالية في المجموعة الثانية، بينما فشل أصحاب الأرض في ترجمة ضغطهم على ملعبهم في دار السلام.</p>
           <div class="vid">
             <div class="vid-label">ملخص المباراة · المصدر الرسمي: قناة CAF TV على يوتيوب</div>
