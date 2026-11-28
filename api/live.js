@@ -133,6 +133,6 @@ module.exports = async function handler(req, res) {
     fetched_at: fetchedAt,
     cache: { s_maxage: CACHE_S_MAXAGE, stale_while_revalidate: CACHE_SWR },
     matches: matches,
-    note_ar: 'مواعيد ونتائج من المصدر المجاني — تحديثها غير لحظي وليست تغطية مباشرة'
+    note_ar: 'مواعيد ونتائج من المصدر المجاني، تحديثها غير لحظي وليست تغطية مباشرة'
   });
 };
