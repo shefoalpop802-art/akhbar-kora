@@ -106,6 +106,7 @@
   .card p{margin:0;color:var(--muted);font-size:14px;flex:1}
   .meta{font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
   .tag{font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;background:var(--chip);color:var(--green)}
+  .share-btn{font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;background:var(--gold-soft);color:var(--gold);border:0;cursor:pointer;font-family:inherit;margin-inline-start:6px}
   .tag.official{background:#e2f3e8;color:#0e5c43}
   .tag.rumor{background:var(--gold-soft);color:var(--gold)}
   @media (prefers-color-scheme: dark){.tag.official{background:#123528;color:#7fe0ae}}
@@ -231,7 +232,7 @@
 
     <article class="topstory">
       <div class="body">
-        <span class="kicker">الدوري المصري</span>
+        <span class="kicker">الدوري المصري</span><button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button>
         <h3>الأهلي يقيل عموتة بعد السقوط أمام بيراميدز.. وقمصان يقود مؤقتًا</h3>
         <p>بعد الخسارة 2-0 على استاد القاهرة أمام بيراميدز المتصدر، أعلن الأهلي إنهاء تعاقده مع المغربي الحسين عموتة، وكلف سامي قمصان بقيادة الفريق مؤقتًا لحين التعاقد مع مدير فني أجنبي. الإدارة أكدت إنها مش هتستعجل الاختيار وبتدرس السير الذاتية بهدوء، بعد ما وقّعت عقوبات على اللاعبين وجمّدت مستحقاتهم إثر التراجع للمركز الثالث. وأول مهمة لقمصان: أول أغسطس الأنجولي الأحد في افتتاح دور مجموعات الكونفدرالية.</p>
         <div class="score-big"><span>الأهلي</span><span class="num">0 - 2</span><span>بيراميدز</span><span class="ft">انتهت · 23 نوفمبر</span></div>
@@ -242,91 +243,91 @@
     <div class="grid">
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">دوري أبطال أفريقيا</span> السبت 28 نوفمبر · 5:20 م</span>
+          <span class="meta"><span class="tag">دوري أبطال أفريقيا</span> السبت 28 نوفمبر · 5:20 م<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>التشكيل الرسمي: ثلاثي هجومي للزمالك.. وأوباما يقود بيراميدز</h3>
           <p>قبل انطلاق المباراتين في السادسة مساءً، أعلن معتمد جمال تشكيل الزمالك أمام الأفريقي التونسي: عواد في الحراسة، فتوح والونش ومحمد إسماعيل وعمر جابر في الدفاع، شحاتة وكايد وعبد الله السعيد في الوسط، وشيكو بانزا وأحمد شريف وعدي الدباغ في الهجوم. وعلى استاد الدفاع الجوي، دفع موكوينا بالشناوي في الحراسة ومصطفى فتحي وعبد الرحمن مجدي وزلاكة خلف يوسف أوباما وحيدًا في الهجوم، وناصر ماهر على مقاعد البدلاء.</p>
         </div>
       </article>
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">كأس الكونفدرالية</span> السبت 28 نوفمبر · 12:18 م</span>
+          <span class="meta"><span class="tag">كأس الكونفدرالية</span> السبت 28 نوفمبر · 12:18 م<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>أول مؤتمر لقمصان مع الأهلي: «الرهان على شخصية النادي»</h3>
           <p>سامي قمصان عقد أول مؤتمر صحفي له كمدير فني مؤقت للأهلي قبل مواجهة أول أغسطس الأنجولي غدًا الأحد في افتتاح دور مجموعات الكونفدرالية. وصف المنافس بأنه فريق منظم وقوي عنده عناصر مميزة في كل المراكز، وأكد إن الجهاز الفني مش حاسس بأي قلق تجاه المواجهة، وإن الرهان دايمًا على شخصية الأهلي وطموح اللاعبين. واستهل المؤتمر بتقديم واجب العزاء في ضحايا حادث الطريق الدائري.</p>
         </div>
       </article>
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">تضامن</span> السبت 28 نوفمبر</span>
+          <span class="meta"><span class="tag">تضامن</span> السبت 28 نوفمبر<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>الكورة المصرية تتوحد في حداد على ضحايا الوراق</h3>
           <p>دقيقة حداد قبل مباراتي الزمالك وبيراميدز الليلة بموافقة الاتحاد الأفريقي، بعد حادث انقلاب شاحنة مواد بترولية على الطريق الدائري بالوراق الأربعاء الماضي، الذي أسفر عن 31 وفاة و26 مصابًا بحسب وزارة الصحة. الزمالك وبيراميدز سيرتديان شارات سوداء، ومحمد صلاح وعمر مرموش وأحمد شوبير تبرعوا لأسر الضحايا، والأهلي وفّر سيارات إسعاف.</p>
         </div>
       </article>
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">دوري أبطال أفريقيا</span> السبت 28 نوفمبر</span>
+          <span class="meta"><span class="tag">دوري أبطال أفريقيا</span> السبت 28 نوفمبر<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>الزمالك وبيراميدز يفتتحان مشوارهما الأفريقي اليوم</h3>
           <p>الزمالك يستضيف الأفريقي التونسي على استاد القاهرة في السادسة مساءً، وبيراميدز يواجه المغرب الفاسي على استاد الدفاع الجوي في نفس التوقيت، ضمن الجولة الأولى لدور المجموعات بدوري أبطال أفريقيا. والأهلي يختتم الظهور الأول للأندية المصرية غدًا أمام أول أغسطس الأنجولي في الكونفدرالية.</p>
         </div>
       </article>
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">دوري أبطال أفريقيا</span> السبت 28 نوفمبر · 12:39 م</span>
+          <span class="meta"><span class="tag">دوري أبطال أفريقيا</span> السبت 28 نوفمبر · 12:39 م<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>9 غيابات في صفوف الزمالك أمام الأفريقي الليلة</h3>
           <p>تطبيق النادي الرسمي كشف غيابات مباراة اليوم: محمد السيد ومحمد إبراهيم ومحمد حمد للإصابة، ومصطفى الزناري وعمرو ناصر وأحمد الجفالي لعدم الجاهزية، ومحمد صبحي وسيف جعفر وعمر عبد العزيز لأسباب فنية. المباراة في السادسة مساءً على استاد القاهرة بحضور أكثر من 40 ألف مشجع.</p>
         </div>
       </article>
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">دوري أبطال أفريقيا</span> الجمعة 27 نوفمبر · 10:15 م</span>
+          <span class="meta"><span class="tag">دوري أبطال أفريقيا</span> الجمعة 27 نوفمبر · 10:15 م<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>قائمة بيراميدز الرسمية لمواجهة المغرب الفاسي</h3>
           <p>موكوينا أعلن قائمة المعسكر: 24 لاعبًا يتقدمهم الشناوي ومصطفى فتحي ومهند لاشين وناصر ماهر، وفي الهجوم يوسف أوباما ودودو الجباس. المباراة اليوم في السادسة مساءً على استاد الدفاع الجوي في افتتاح دور المجموعات.</p>
         </div>
       </article>
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">الدوري المصري</span> السبت 28 نوفمبر · 8:00 ص</span>
+          <span class="meta"><span class="tag">الدوري المصري</span> السبت 28 نوفمبر · 8:00 ص<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>الجولة العاشرة من الدوري: الزمالك والمصري قمة الأربعاء</h3>
           <p>اتحددت مواعيد الجولة العاشرة من 8 لـ10 ديسمبر: الزمالك يواجه المصري الأربعاء 9 ديسمبر في الثامنة مساءً على استاد برج العرب، وبيراميدز يلعب مع بتروجت في الخامسة على استاد السويس، والأهلي يختتم الجولة أمام غزل المحلة الخميس 10 ديسمبر في الثامنة مساءً.</p>
         </div>
       </article>
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">الدوري المصري</span> الجمعة 27 نوفمبر</span>
+          <span class="meta"><span class="tag">الدوري المصري</span> الجمعة 27 نوفمبر<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>إيقاف مروان عطية والكرتي والونش بعد الجولة التاسعة</h3>
           <p>رابطة الأندية أعلنت عقوبات الجولة التاسعة: 13 لاعبًا ومدربًا موقوفين، بينهم مروان عطية (الأهلي) ووليد الكرتي (بيراميدز) ومحمود حمدي «الونش» (الزمالك) مباراة واحدة لكل منهم بسبب الإنذار الثالث، مع غرامات مالية على عدد من اللاعبين والأندية.</p>
         </div>
       </article>
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">الدوري المصري</span> الجمعة 27 نوفمبر</span>
+          <span class="meta"><span class="tag">الدوري المصري</span> الجمعة 27 نوفمبر<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>قمصان يبدأ مهمته.. والأهلي مش مستعجل على المدرب الأجنبي</h3>
           <p>سامي قمصان اتسلّم قيادة الأهلي مؤقتًا بجهاز معاون يضم ياسر رضوان وعمرو أنور، على أن يواصل العمل ضمن الجهاز بعد التعاقد مع المدرب الأجنبي الجديد. إدارة الكرة بتفاضل بين الأسماء المرشحة بمعايير فنية محددة، والفريق عنده ارتباطات محلية وقارية مهمة الفترة الجاية.</p>
         </div>
       </article>
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">الدوري المصري</span> الأربعاء 25 نوفمبر</span>
+          <span class="meta"><span class="tag">الدوري المصري</span> الأربعاء 25 نوفمبر<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>الزمالك يحسم الوصافة بثنائية في الجونة</h3>
           <p>فاز الزمالك على الجونة 2-1 في الجولة التاسعة ورفع رصيده لـ 22 نقطة في المركز الثاني، خلف بيراميدز المتصدر بالعلامة الكاملة بـ 27 نقطة، ومتقدمًا بنقطتين على الأهلي الثالث. وعلى الجانب التاني، فتح الجونة ملف الأخطاء التحكيمية بعد المباراة.</p>
         </div>
       </article>
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">الدوري الإنجليزي</span> الجمعة 27 نوفمبر</span>
+          <span class="meta"><span class="tag">الدوري الإنجليزي</span> الجمعة 27 نوفمبر<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>فورست يزيد جراح تشيلسي بثلاثية مثيرة</h3>
           <p>خسر تشيلسي 3-2 على ملعب نوتنغهام فورست في افتتاح الجولة 12، تاني هزيمة تقيلة على التوالي بعد السقوط 1-4 أمام ليدز في الجولة اللي فاتت، عشان يتواصل نزيف النقاط للبلوز.</p>
         </div>
       </article>
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">الكونفدرالية</span> الأحد 29 نوفمبر</span>
+          <span class="meta"><span class="tag">الكونفدرالية</span> الأحد 29 نوفمبر<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>الأهلي يبدأ مشوار المجموعات أمام أول أغسطس</h3>
           <p>يستضيف استاد القاهرة مباراة الأهلي وأول أغسطس الأنجولي الأحد في السادسة مساءً بتوقيت القاهرة، ضمن الجولة الأولى لدور مجموعات كأس الكونفدرالية. مجموعة الأهلي بتضم كمان الرجاء المغربي وأسكو كارا التوجولي، والمباراة منقولة على beIN Sports وأون سبورت الأرضية.</p>
         </div>
       </article>
 <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">دوري الأبطال</span> الأربعاء 25 نوفمبر</span>
+          <span class="meta"><span class="tag">دوري الأبطال</span> الأربعاء 25 نوفمبر<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>ليفربول يهزم بروج بثلاثية نظيفة</h3>
           <p>تغلب ليفربول على مضيفه كلوب بروج البلجيكي 3-0 في ختام الجولة الخامسة من مرحلة الدوري، بعد أيام من فوزه الكبير 4-0 على مانشستر يونايتد في الدوري الإنجليزي. الريدز عندهم قمة تانية منتظرة أمام بورتو يوم 9 ديسمبر.</p>
         </div>
@@ -334,7 +335,7 @@
 
       <article class="card">
         <div class="body">
-          <span class="meta"><span class="tag">الدوري الإنجليزي</span> الجولة 12</span>
+          <span class="meta"><span class="tag">الدوري الإنجليزي</span> الجولة 12<button class="share-btn" type="button" onclick="shareCard(this)">مشاركة</button></span>
           <h3>أحد ناري: ديربي ميرسيسايد وقمة أرسنال وسيتي</h3>
           <p>الجولة 12 بتكمل السبت بمانشستر يونايتد × برينتفورد (5:00 م) وإيبسويتش × أستون فيلا (7:30 م)، والأحد إيفرتون × ليفربول في ديربي ميرسيسايد (2:00 م)، قبل قمة الجولة أرسنال × مانشستر سيتي (6:30 م).</p>
         </div>
@@ -561,6 +562,7 @@
       <li>المصري اليوم — ارتياح في الزمالك بعد الفوز على الجونة: <a href="https://www.almasryalyoum.com/news/details/4419862" target="_blank" rel="noopener">almasryalyoum.com</a></li>
       <li>كووورة — جدول مباريات وترتيب الدوري المصري 2026-2027: <a href="https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%A6%D9%85/%D8%AC%D8%AF%D9%88%D9%84-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-2026-2027--%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8/blt4639f31b634babe6" target="_blank" rel="noopener">kooora.com</a></li>
     </ul>
+    <p>تابعونا على فيسبوك: <a href="https://www.facebook.com/61596722291786" target="_blank" rel="noopener">صفحة كورة بالمصري</a> — ملخصات وأخبار يومية.</p>
     <p class="creator">المنشئ: محمود عبدالشافي<br /><a href="mailto:shefoalpop802@gmail.com" dir="ltr">shefoalpop802@gmail.com</a></p>
   </footer>
 </div>
@@ -911,6 +913,9 @@
   document.addEventListener('visibilitychange', function(){
     if (!document.hidden) refreshMatches();
   });
+</script>
+<script>
+function shareCard(b){var a=b.closest('article');var h=a?a.querySelector('h3'):null;var t=h?h.textContent:document.title;var d={title:t,text:t+' — أخبار الكورة العالمية',url:location.href};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(d.text+' '+d.url).then(function(){b.textContent='اتنسخ اللينك ✓';setTimeout(function(){b.textContent='مشاركة'},2000)})}}
 </script>
 </body>
 </html>
