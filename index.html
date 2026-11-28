@@ -725,8 +725,8 @@
   // current rounds, then fetch those full rounds (results + fixtures in one call each).
   var MATCH_LEAGUES = [
     { key: 'egypt',  id: '4829', name: 'الدوري المصري الممتاز' },
-    { key: 'cafcl',  id: '4720', name: 'دوري أبطال أفريقيا' },
-    { key: 'cafcc',  id: '5057', name: 'كأس الكونفدرالية الأفريقية' },
+    { key: 'cafcl',  id: '4720', name: 'دوري أبطال أفريقيا', direct: true },
+    { key: 'cafcc',  id: '5057', name: 'كأس الكونفدرالية الأفريقية', direct: true },
     { key: 'ucl',    id: '4480', name: 'دوري أبطال أوروبا' },
     { key: 'epl',    id: '4328', name: 'الدوري الإنجليزي' },
     { key: 'laliga', id: '4335', name: 'الدوري الإسباني' },
@@ -824,6 +824,26 @@
       tsdbJson('eventspastleague.php?id=' + lg.id).catch(function(){ return null; }),
       tsdbJson('eventsnextleague.php?id=' + lg.id).catch(function(){ return null; })
     ]).then(function(res){
+      // CAF tournaments share intRound numbers across stages (prelim vs group),
+      // and eventsround caps at 50 rows, so round-fetching can miss current matches.
+      // For those leagues use the provider's recent/next event lists directly.
+      if (lg.direct) {
+        var seenD = {}, resultsD = [], fixturesD = [], liveD = [];
+        [res[0], res[1]].forEach(function(block){
+          ((block && block.events) || []).forEach(function(e){
+            if (!e.idEvent || seenD[e.idEvent]) return;
+            if (String(e.idLeague) !== lg.id) return;
+            seenD[e.idEvent] = 1;
+            var st = evState(e);
+            if (st === 'post') resultsD.push(e);
+            else if (st === 'in') liveD.push(e);
+            else fixturesD.push(e);
+          });
+        });
+        resultsD.sort(function(a, b){ return (evDate(b) || 0) - (evDate(a) || 0); });
+        fixturesD.sort(function(a, b){ return (evDate(a) || 0) - (evDate(b) || 0); });
+        return { league: lg, results: resultsD.slice(0, 12), fixtures: fixturesD.slice(0, 12), live: liveD };
+      }
       var pastEv = firstEvent(res[0], lg.id), nextEv = firstEvent(res[1], lg.id);
       var season = (pastEv && pastEv.strSeason) || (nextEv && nextEv.strSeason) || '';
       var rounds = {};
