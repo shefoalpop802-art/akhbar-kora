@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akhbar-kora.vercel.app/sitemap.xml
