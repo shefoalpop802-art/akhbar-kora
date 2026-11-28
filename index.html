@@ -801,13 +801,19 @@
   }
   function evState(e){
     var s = (e.strStatus || '').trim();
-    if (s === 'FT' || s === 'AET' || s === 'PEN' || s === 'Match Finished') return 'post';
     var hasScore = !(e.intHomeScore === null || e.intHomeScore === undefined || e.intHomeScore === '');
-    if (s === 'NS' || s === 'PST' || s === 'CANC' || !hasScore) return 'pre';
-    // Only explicit in-play status codes support a live claim; anything else is
-    // shown conservatively as finished so we never label a match live on a guess.
+    // Explicit known-final codes only — never infer "finished" from an unknown status.
+    if (s === 'FT' || s === 'AET' || s === 'PEN' || s === 'Match Finished') return 'post';
+    // Only explicit in-play codes support a live claim.
     if (s === '1H' || s === 'HT' || s === '2H' || s === 'ET' || s === 'BT' || s === 'P' || s === 'LIVE') return 'in';
-    return 'post';
+    if (s === 'PST' || s === 'Postponed' || s === 'POSTP') return 'postponed';
+    if (s === 'CANC' || s === 'Cancelled' || s === 'ABD' || s === 'Abandoned') return 'cancelled';
+    if (s === 'SUSP' || s === 'Suspended' || s === 'INT' || s === 'Interrupted') return 'suspended';
+    if (s === 'NS' || s === 'TBD' || s === 'Not Started') return 'pre';
+    // TheSportsDB convention: empty status with both scores set means finished.
+    if (s === '') return hasScore ? 'post' : 'pre';
+    // Any other non-empty status is unknown: never render it as final or live.
+    return 'unknown';
   }
 
   function fetchLeagueLive(lg){
@@ -846,19 +852,25 @@
     }).catch(function(){ return empty; });
   }
 
+  var STATE_LABELS = { postponed: 'مؤجلة', cancelled: 'ملغاة', suspended: 'متوقفة مؤقتًا', unknown: 'الحالة غير متاحة' };
   function matchRow(e){
     var st = evState(e);
     var d = evDate(e);
     var hs = parseInt(e.intHomeScore, 10), as = parseInt(e.intAwayScore, 10);
     var hasScore = !isNaN(hs) && !isNaN(as);
-    var homeWin = st !== 'pre' && hasScore && hs > as;
-    var awayWin = st !== 'pre' && hasScore && as > hs;
+    var homeWin = (st === 'post' || st === 'in') && hasScore && hs > as;
+    var awayWin = (st === 'post' || st === 'in') && hasScore && as > hs;
     var teams = '<div class="teams"><span dir="auto"' + (homeWin ? ' class="win"' : '') + '>' + esc(e.strHomeTeam || '') + '</span>' +
                 '<span dir="auto"' + (awayWin ? ' class="win"' : '') + '>' + esc(e.strAwayTeam || '') + '</span></div>';
     if (st === 'pre') {
       var when = d ? '<div class="when"><b>' + esc(fmtTimeAr(d)) + '</b><small>' + esc(fmtDateAr(d)) + '</small></div>'
                    : '<div class="when"><b>—</b><small>' + esc(e.dateEvent || '') + '</small></div>';
       return '<div class="match">' + teams + when + '</div>';
+    }
+    if (STATE_LABELS[st]) {
+      // Named non-played states and unknown: no score claim, named label only.
+      var dateLine = d ? esc(fmtDateAr(d)) : esc(e.dateEvent || '');
+      return '<div class="match">' + teams + '<div class="sc"><small>' + esc(STATE_LABELS[st]) + (dateLine ? ' · ' + dateLine : '') + '</small></div></div>';
     }
     var sub;
     if (st === 'in') {
