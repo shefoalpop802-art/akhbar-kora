@@ -785,9 +785,13 @@
       });
     });
   }
-  function firstEvent(data){
-    var evs = data && data.events;
-    return (evs && evs.length) ? evs[0] : null;
+  function firstEvent(data, lgId){
+    var evs = (data && data.events) || [];
+    for (var i = 0; i < evs.length; i++) {
+      if (lgId && String(evs[i].idLeague) !== lgId) continue;
+      return evs[i];
+    }
+    return null;
   }
   function evDate(e){
     if (!e.dateEvent) return null;
@@ -800,8 +804,10 @@
     if (s === 'FT' || s === 'AET' || s === 'PEN' || s === 'Match Finished') return 'post';
     var hasScore = !(e.intHomeScore === null || e.intHomeScore === undefined || e.intHomeScore === '');
     if (s === 'NS' || s === 'PST' || s === 'CANC' || !hasScore) return 'pre';
-    if (s === '') return 'post';
-    return 'in';
+    // Only explicit in-play status codes support a live claim; anything else is
+    // shown conservatively as finished so we never label a match live on a guess.
+    if (s === '1H' || s === 'HT' || s === '2H' || s === 'ET' || s === 'BT' || s === 'P' || s === 'LIVE') return 'in';
+    return 'post';
   }
 
   function fetchLeagueLive(lg){
@@ -810,7 +816,7 @@
       tsdbJson('eventspastleague.php?id=' + lg.id).catch(function(){ return null; }),
       tsdbJson('eventsnextleague.php?id=' + lg.id).catch(function(){ return null; })
     ]).then(function(res){
-      var pastEv = firstEvent(res[0]), nextEv = firstEvent(res[1]);
+      var pastEv = firstEvent(res[0], lg.id), nextEv = firstEvent(res[1], lg.id);
       var season = (pastEv && pastEv.strSeason) || (nextEv && nextEv.strSeason) || '';
       var rounds = {};
       if (pastEv && pastEv.intRound) rounds[pastEv.intRound] = 1;
@@ -825,6 +831,7 @@
           if (!d || !d.events) return;
           d.events.forEach(function(e){
             if (!e.idEvent || seen[e.idEvent]) return;
+            if (String(e.idLeague) !== lg.id) return;
             seen[e.idEvent] = 1;
             var st = evState(e);
             if (st === 'post') results.push(e);
