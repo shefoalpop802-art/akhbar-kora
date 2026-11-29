@@ -84,6 +84,14 @@
   .md-share{margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 18px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;min-height:40px}
   .md-share:hover{background:rgba(255,255,255,.22)}
 
+  /* Disciplinary / league decisions card */
+  .disc{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--red);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+  .disc-label{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:2px 12px;margin-bottom:8px}
+  .disc h3{margin:0 0 6px;font-size:18px;font-weight:900;line-height:1.5}
+  .disc p{margin:0;color:var(--muted);font-size:14.5px}
+  .disc-foot{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .disc-src{font-size:12px;color:var(--muted);flex:1 1 220px}
+
   /* Install strip */
   .install{margin:18px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
   .install h2{margin:0 0 4px;font-size:20px;font-weight:800}
@@ -265,6 +273,13 @@
       <div class="md-meta"><b>6:00 مساءً</b> بتوقيت القاهرة · استاد القاهرة الدولي</div>
       <p class="md-note">الأهلي يبدأ مشواره في الكونفدرالية على ملعبه وبشعار التعويض بعد خسارة القمة من بيراميدز في الدوري. سامي قمصان يقود الفريق مؤقتًا، وأكثر من 40 ألف مشجع متوقعين في مدرجات استاد القاهرة.</p>
       <button class="md-share" type="button" onclick="shareMatchday(this)">شارك الماتش</button>
+    </div>
+
+    <div class="disc" id="disc">
+      <span class="disc-label">قرارات الرابطة</span>
+      <h3>إيقاف عطية والونش والكرتي في عقوبات الجولة التاسعة</h3>
+      <p>رابطة الأندية أعلنت عقوبات الجولة التاسعة: إيقاف مروان عطية (الأهلي) ومحمود حمدي الونش (الزمالك) ووليد الكرتي (بيراميدز) ماتش واحد في الدوري لكل واحد فيهم بسبب تراكم الإنذارات، وغرامة 5 آلاف جنيه على كل لاعب. الإيقاف في الدوري بس، وعطية مش ضمن الغيابات اللي الأهلي أعلنها لماتش النهاردة في الكونفدرالية.</p>
+      <div class="disc-foot"><span class="disc-src">المصدر: بيان رابطة الأندية — تغطية اليوم السابع وفيلجول ويلاكورة، الجمعة 27 نوفمبر 2026</span><button class="share-mini" type="button" onclick="doShare(this,'عقوبات الجولة التاسعة','إيقاف مروان عطية (الأهلي) والونش (الزمالك) والكرتي (بيراميدز) ماتش واحد في الدوري لكل واحد فيهم بسبب تراكم الإنذارات، وغرامة 5 آلاف جنيه على كل لاعب — أخبار الكورة العالمية','شارك')">شارك</button></div>
     </div>
 
     <h2 class="sec">أخبار مباشرة — الأحدث أولاً</h2>
