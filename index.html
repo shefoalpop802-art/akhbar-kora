@@ -131,6 +131,7 @@
   .meta{font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
   .tag{font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;background:var(--chip);color:var(--green)}
   .share-btn{font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;background:var(--gold-soft);color:var(--gold);border:0;cursor:pointer;font-family:inherit;margin-inline-start:6px}
+  .share-mini{flex:0 0 auto;font-size:12px;font-weight:800;border-radius:999px;padding:4px 12px;background:var(--gold-soft);color:var(--gold);border:0;cursor:pointer;font-family:inherit;min-height:32px}
   h2.sec{display:flex;align-items:center;gap:10px}
   .fb-follow{margin-inline-start:auto;font-size:13px;font-weight:800;background:var(--green);color:#fff;border-radius:8px;padding:4px 14px;text-decoration:none}
   .fb-follow:hover{opacity:.9}
@@ -1012,6 +1013,18 @@
   });
 </script>
 <script>
+function doShare(b,title,txt,reset){var ok=function(){b.textContent='اتنسخ ✓';setTimeout(function(){b.textContent=reset},2000)};var cp=function(){if(navigator.clipboard){navigator.clipboard.writeText(txt+' '+location.href).then(ok).catch(function(){})}};if(navigator.share){navigator.share({title:title,text:txt,url:location.href}).catch(function(e){if(e&&e.name==='AbortError'){return}cp()})}else{cp()}}
+function shareResultText(m){var t=m.querySelectorAll('.teams span');var sc=m.querySelector('.sc');var small=sc?sc.querySelector('small'):null;var score=sc?sc.textContent.replace(small?small.textContent:'','').trim():'';var st=small?small.textContent.trim():'';return t[0].textContent.trim()+' '+score+' '+t[1].textContent.trim()+(st?' ('+st+')':'')+' — أخبار الكورة العالمية';}
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.match').forEach(function(m){
+    if(m.closest('#live-matches')){return}
+    if(!m.querySelector('.sc')){return}
+    var b=document.createElement('button');
+    b.className='share-mini'; b.type='button'; b.textContent='شارك';
+    b.addEventListener('click',function(){ doShare(b,'نتيجة المباراة',shareResultText(m),'شارك'); });
+    m.appendChild(b);
+  });
+});
 function shareMatchday(b){var c=document.getElementById('matchday');if(!c){return}var sides=c.querySelectorAll('.md-side');var metas=c.querySelectorAll('.md-meta');var t='ماتش اليوم: '+sides[0].textContent.trim()+' × '+sides[1].textContent.trim();var txt=t+' — '+metas[0].textContent.trim()+'. '+metas[1].textContent.trim()+' — أخبار الكورة العالمية';var ok=function(){b.textContent='اتنسخ ✓';setTimeout(function(){b.textContent='شارك الماتش'},2000)};var cp=function(){if(navigator.clipboard){navigator.clipboard.writeText(txt+' '+location.href).then(ok).catch(function(){})}};if(navigator.share){navigator.share({title:t,text:txt,url:location.href}).catch(function(e){if(e&&e.name==='AbortError'){return}cp()})}else{cp()}}
 function shareCard(b){var a=b.closest('article');var h=a?a.querySelector('h3'):null;var t=h?h.textContent:document.title;var txt=t+' — أخبار الكورة العالمية';var ok=function(){b.textContent='اتنسخ اللينك ✓';setTimeout(function(){b.textContent='مشاركة'},2000)};var cp=function(){if(navigator.clipboard){navigator.clipboard.writeText(txt+' '+location.href).then(ok).catch(function(){})}};if(navigator.share){navigator.share({title:t,text:txt,url:location.href}).catch(function(e){if(e&&e.name==='AbortError'){return}cp()})}else{cp()}}
 </script>
