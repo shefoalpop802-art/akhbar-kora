@@ -1176,8 +1176,15 @@
   };
   function hubLeagueAr(l){ return HUB_LEAGUE_AR[l] || l || ''; }
   function hubKickoff(e){
-    var d = e.strTimestamp ? new Date(e.strTimestamp) : null;
-    if (!d || isNaN(d)) return '';
+    var d = null;
+    if (e.dateEvent){
+      var t = (e.strTime && e.strTime !== '00:00:00') ? e.strTime : '12:00:00';
+      d = new Date(e.dateEvent + 'T' + t + 'Z');
+    } else if (e.strTimestamp){
+      var ts = e.strTimestamp;
+      d = new Date(/Z$|[+-]\d{2}:?\d{2}$/.test(ts) ? ts : ts + 'Z');
+    }
+    if (!d || isNaN(d.getTime ? d.getTime() : d)) return '';
     return fmtDateAr(d) + ' · ' + fmtTimeAr(d);
   }
   function hubNextRow(club, e){
