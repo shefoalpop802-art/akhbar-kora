@@ -72,6 +72,16 @@
   .badge.gold{background:var(--gold);border-color:var(--gold);color:#1c1503}
   .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block}
 
+  /* Match-day highlight */
+  .matchday{position:relative;margin:16px 0 0;background:linear-gradient(135deg,var(--green-deep),#134232);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);overflow:hidden}
+  .md-label{display:inline-block;background:var(--gold);color:#1c1503;font-weight:900;font-size:13px;border-radius:999px;padding:3px 14px;margin-bottom:10px}
+  .md-teams{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:clamp(20px,4.6vw,28px);font-weight:900;line-height:1.4}
+  .md-side{white-space:nowrap}
+  .md-x{color:var(--gold);font-weight:900}
+  .md-meta{margin-top:6px;font-size:14.5px;color:#dcebe2}
+  .md-meta b{color:#fff}
+  .md-note{margin:10px 0 0;font-size:14.5px;color:#cfe3d8;border-top:1px solid rgba(255,255,255,.18);padding-top:10px}
+
   /* Install strip */
   .install{margin:18px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
   .install h2{margin:0 0 4px;font-size:20px;font-weight:800}
@@ -241,6 +251,18 @@
       <button class="refresh-btn" id="live-refresh" type="button">حدّث دلوقتي</button>
     </div>
     <p class="live-note">القسم اللي تحت ده بيجيب أحدث الأخبار المنشورة من وكالة «عاجل» الإخبارية مع نسبة كل خبر لمصدره، وبيفحص وجود جديد كل 5 دقائق طول ما الصفحة مفتوحة. دوس على أي خبر عشان تقراه كامل في مصدره.</p>
+    <div class="matchday" id="matchday">
+      <span class="md-label">ماتش اليوم</span>
+      <div class="md-teams">
+        <span class="md-side">الأهلي</span>
+        <span class="md-x">×</span>
+        <span class="md-side">أول أغسطس الأنجولي</span>
+      </div>
+      <div class="md-meta">كأس الكونفدرالية الأفريقية · افتتاح دور المجموعات</div>
+      <div class="md-meta"><b>6:00 مساءً</b> بتوقيت القاهرة · استاد القاهرة الدولي</div>
+      <p class="md-note">الأهلي يبدأ مشواره في الكونفدرالية على ملعبه وبشعار التعويض بعد خسارة القمة من بيراميدز في الدوري. سامي قمصان يقود الفريق مؤقتًا، وأكثر من 40 ألف مشجع متوقعين في مدرجات استاد القاهرة.</p>
+    </div>
+
     <h2 class="sec">أخبار مباشرة — الأحدث أولاً</h2>
     <div class="grid" id="live-grid">
       <div class="live-empty" id="live-empty">جاري جلب أحدث الأخبار من المصادر…</div>
