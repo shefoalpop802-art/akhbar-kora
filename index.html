@@ -1141,7 +1141,7 @@
     document.querySelectorAll('#table-chips .chip').forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-tlg') === key ? 'true' : 'false'); });
     var box = document.getElementById('table-box');
     box.innerHTML = '<div class="live-empty">جاري جلب الترتيب…</div>';
-    fetchTimeout(TSDB_DIRECT + 'lookuptable.php?l=' + lg.id + '&s=' + TABLE_SEASON, 9000).then(function(r){ return r.json(); }).then(function(d){
+    tsdbJson('lookuptable.php?l=' + lg.id + '&s=' + TABLE_SEASON).then(function(d){
       tableState.loaded[key] = Date.now();
       renderTable(lg, (d && d.table) || []);
       var w = document.getElementById('table-when');
@@ -1244,8 +1244,8 @@
   function fetchHubs(){
     var out = {};
     Promise.all(HUB_CLUBS.map(function(club){
-      var n = fetchTimeout(TSDB_DIRECT + 'eventsnext.php?id=' + club.id, 9000).then(function(r){ return r.json(); }).catch(function(){ return null; });
-      var l = fetchTimeout(TSDB_DIRECT + 'eventslast.php?id=' + club.id, 9000).then(function(r){ return r.json(); }).catch(function(){ return null; });
+      var n = tsdbJson('eventsnext.php?id=' + club.id).catch(function(){ return null; });
+      var l = tsdbJson('eventslast.php?id=' + club.id).catch(function(){ return null; });
       return Promise.all([n, l]).then(function(res){
         var nx = res[0] && res[0].events && res[0].events.length ? res[0].events[0] : null;
         var ls = res[1] && res[1].results && res[1].results.length ? res[1].results[0] : null;
