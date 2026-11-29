@@ -140,6 +140,21 @@
   .tag{font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;background:var(--chip);color:var(--green)}
   .share-btn{font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;background:var(--gold-soft);color:var(--gold);border:0;cursor:pointer;font-family:inherit;margin-inline-start:6px}
   .share-mini{flex:0 0 auto;font-size:12px;font-weight:800;border-radius:999px;padding:4px 12px;background:var(--gold-soft);color:var(--gold);border:0;cursor:pointer;font-family:inherit;min-height:32px}
+
+  /* Standings */
+  .stbl-wrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .stbl{width:100%;border-collapse:collapse}
+  .stbl th,.stbl td{padding:9px 8px;text-align:center;font-size:14px}
+  .stbl th{background:var(--green-deep);color:#fff;font-weight:800;font-size:13px}
+  .stbl td{border-top:1px solid var(--line)}
+  .stbl .tm{text-align:right;font-weight:700}
+  .stbl .rk{font-weight:900;color:var(--green)}
+  .stbl .pts{font-weight:900}
+  .table-league{font-size:16px;font-weight:900;margin:14px 0 8px}
+  .zone{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  .fdot{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;margin-inline-start:2px;text-align:center}
+  .fw{background:#0e5c43}.fd{background:#c9931b}.fl{background:#b3352b}
+  @media(max-width:520px){.stbl th,.stbl td{padding:8px 4px;font-size:12.5px}.fdot{width:17px;height:17px;line-height:17px;font-size:10px}}
   h2.sec{display:flex;align-items:center;gap:10px}
   .fb-follow{margin-inline-start:auto;font-size:13px;font-weight:800;background:var(--green);color:#fff;border-radius:8px;padding:4px 14px;text-decoration:none}
   .fb-follow:hover{opacity:.9}
@@ -250,6 +265,7 @@
     <div class="tabs-row" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-tab="home">الرئيسية</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="matches">المباريات</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="table">الترتيب</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="transfers">الانتقالات</button>
     </div>
   </nav>
@@ -570,6 +586,26 @@
       <div class="match"><div class="teams"><span>مارسيليا</span><span class="win">لو مان</span></div><div class="sc">2 - 3<small>22 نوفمبر</small></div></div>
       <div class="match"><div class="teams"><span>لانس</span><span>تولوز</span></div><div class="sc">1 - 1<small>21 نوفمبر</small></div></div>
     </div>
+  </section>
+
+  <!-- ============ STANDINGS ============ -->
+  <section class="panel" id="panel-table">
+    <h2 class="sec">ترتيب المقدمة</h2>
+    <p class="sec-sub">أول 5 مراكز في كل دوري، بتتجلب من قاعدة TheSportsDB الرياضية وقت ما تفتح القسم أو تدوس حدّث. البيانات المجانية بتتيح المقدمة بس مش الجدول الكامل، وأسماء الفرق بتظهر بالإنجليزية زي ما بتيجي من المصدر.</p>
+    <div class="livebar" role="status" aria-live="polite">
+      <span class="status"><span class="pulse" aria-hidden="true"></span> ترتيب</span>
+      <span class="when" id="table-when">آخر تحديث: لسه مفيش</span>
+      <button class="refresh-btn" id="table-refresh" type="button">حدّث دلوقتي</button>
+    </div>
+    <div class="chips" id="table-chips" role="group" aria-label="اختر الدوري">
+      <button class="chip" data-tlg="egypt" aria-pressed="true">المصري</button>
+      <button class="chip" data-tlg="epl" aria-pressed="false">الإنجليزي</button>
+      <button class="chip" data-tlg="laliga" aria-pressed="false">الإسباني</button>
+      <button class="chip" data-tlg="seriea" aria-pressed="false">الإيطالي</button>
+      <button class="chip" data-tlg="bundes" aria-pressed="false">الألماني</button>
+      <button class="chip" data-tlg="ligue1" aria-pressed="false">الفرنسي</button>
+    </div>
+    <div id="table-box"><div class="live-empty">افتح القسم أو دوس حدّث دلوقتي عشان يتحمّل الترتيب…</div></div>
   </section>
 
   <!-- ============ TRANSFERS ============ -->
@@ -1026,6 +1062,74 @@
   document.addEventListener('visibilitychange', function(){
     if (!document.hidden) refreshMatches();
   });
+
+  // Standings: top-5 tables from the free TSDB tier, honest labeling, lazy load
+  var TABLE_LEAGUES = [
+    { key: 'egypt', id: '4829', name: 'الدوري المصري الممتاز' },
+    { key: 'epl', id: '4328', name: 'الدوري الإنجليزي الممتاز' },
+    { key: 'laliga', id: '4335', name: 'الدوري الإسباني' },
+    { key: 'seriea', id: '4332', name: 'الدوري الإيطالي' },
+    { key: 'bundes', id: '4331', name: 'الدوري الألماني' },
+    { key: 'ligue1', id: '4334', name: 'الدوري الفرنسي' }
+  ];
+  var TABLE_SEASON = '2026-2027';
+  var tableState = { league: 'egypt', loaded: {} };
+  function zoneAr(desc){
+    if (!desc) return '';
+    if (desc.indexOf('Championship Group') > -1) return 'مجموعة حسم اللقب';
+    if (desc.indexOf('Relegation') > -1) return 'هبوط';
+    if (desc.indexOf('Champions League') > -1) return 'دوري أبطال أوروبا';
+    if (desc.indexOf('Europa League') > -1) return 'الدوري الأوروبي';
+    if (desc.indexOf('Conference League') > -1) return 'دوري المؤتمر';
+    return '';
+  }
+  function formDots(f){
+    if (!f) return '';
+    var h = '';
+    for (var i = 0; i < f.length; i++){
+      var c = f[i];
+      h += '<span class="fdot ' + (c === 'W' ? 'fw' : (c === 'D' ? 'fd' : 'fl')) + '">' + (c === 'W' ? 'ف' : (c === 'D' ? 'ت' : 'خ')) + '</span>';
+    }
+    return h;
+  }
+  function renderTable(lg, rows){
+    var box = document.getElementById('table-box');
+    if (!rows.length){ box.innerHTML = '<div class="live-empty">مفيش بيانات ترتيب متاحة ل' + lg.name + ' حاليًا.</div>'; return; }
+    var h = '<h3 class="table-league">' + esc(lg.name) + ' — المقدمة</h3><div class="stbl-wrap"><table class="stbl"><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>نقاط</th><th>آخر 5</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var z = zoneAr(r.strDescription || '');
+      h += '<tr><td class="rk">' + esc(r.intRank || '') + '</td>' +
+        '<td class="tm">' + esc(r.strTeam || '') + (z ? '<span class="zone">' + z + '</span>' : '') + '</td>' +
+        '<td>' + esc(r.intPlayed || '0') + '</td><td>' + esc(r.intWin || '0') + '</td><td>' + esc(r.intDraw || '0') + '</td><td>' + esc(r.intLoss || '0') + '</td>' +
+        '<td class="pts">' + esc(r.intPoints || '0') + '</td>' +
+        '<td class="frm">' + formDots(r.strForm || '') + '</td></tr>';
+    });
+    box.innerHTML = h + '</tbody></table></div>';
+  }
+  function fetchTable(key){
+    var lg = null;
+    TABLE_LEAGUES.forEach(function(x){ if (x.key === key) lg = x; });
+    if (!lg) return;
+    tableState.league = key;
+    document.querySelectorAll('#table-chips .chip').forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-tlg') === key ? 'true' : 'false'); });
+    var box = document.getElementById('table-box');
+    box.innerHTML = '<div class="live-empty">جاري جلب الترتيب…</div>';
+    fetchTimeout(TSDB_DIRECT + 'lookuptable.php?l=' + lg.id + '&s=' + TABLE_SEASON, 9000).then(function(r){ return r.json(); }).then(function(d){
+      tableState.loaded[key] = Date.now();
+      renderTable(lg, (d && d.table) || []);
+      var w = document.getElementById('table-when');
+      if (w) w.textContent = 'آخر تحديث: ' + fmtClock(new Date());
+    }).catch(function(){
+      box.innerHTML = '<div class="live-empty">مش قادرين نجيب الترتيب دلوقتي. جرب «حدّث دلوقتي».</div>';
+    });
+  }
+  document.querySelectorAll('#table-chips .chip').forEach(function(c){
+    c.addEventListener('click', function(){ fetchTable(c.getAttribute('data-tlg')); });
+  });
+  document.querySelector('[data-tab="table"]').addEventListener('click', function(){
+    if (!tableState.loaded[tableState.league]) fetchTable(tableState.league);
+  });
+  document.getElementById('table-refresh').addEventListener('click', function(){ fetchTable(tableState.league); });
 </script>
 <script>
 function doShare(b,title,txt,reset){var ok=function(){b.textContent='اتنسخ ✓';setTimeout(function(){b.textContent=reset},2000)};var cp=function(){if(navigator.clipboard){navigator.clipboard.writeText(txt+' '+location.href).then(ok).catch(function(){})}};if(navigator.share){navigator.share({title:title,text:txt,url:location.href}).catch(function(e){if(e&&e.name==='AbortError'){return}cp()})}else{cp()}}
