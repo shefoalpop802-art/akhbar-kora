@@ -155,6 +155,22 @@
   .fdot{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;margin-inline-start:2px;text-align:center}
   .fw{background:#0e5c43}.fd{background:#c9931b}.fl{background:#b3352b}
   @media(max-width:520px){.stbl th,.stbl td{padding:8px 4px;font-size:12.5px}.fdot{width:17px;height:17px;line-height:17px;font-size:10px}}
+
+  /* Club hubs */
+  .hub-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
+  @media(min-width:680px){.hub-grid{grid-template-columns:1fr 1fr 1fr}}
+  .hub-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+  .hub-card.mine{border-color:var(--gold);border-width:2px}
+  .hub-card h3{margin:0 0 4px;font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px}
+  .hub-badge{font-size:11px;background:var(--gold);color:#1c1503;border-radius:999px;padding:2px 10px;font-weight:800}
+  .hub-row{margin-top:8px;font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+  .hub-k{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+  .hub-row small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .hub-side{white-space:nowrap}
+  .hub-score{direction:ltr;unicode-bidi:isolate;font-weight:900}
+  .res-w{color:var(--green);font-weight:800}
+  .res-l{color:var(--red);font-weight:800}
+  .res-d{color:var(--gold);font-weight:800}
   h2.sec{display:flex;align-items:center;gap:10px}
   .fb-follow{margin-inline-start:auto;font-size:13px;font-weight:800;background:var(--green);color:#fff;border-radius:8px;padding:4px 14px;text-decoration:none}
   .fb-follow:hover{opacity:.9}
@@ -297,6 +313,17 @@
       <p>رابطة الأندية أعلنت عقوبات الجولة التاسعة: إيقاف مروان عطية (الأهلي) ومحمود حمدي الونش (الزمالك) ووليد الكرتي (بيراميدز) ماتش واحد في الدوري لكل واحد فيهم بسبب تراكم الإنذارات، وغرامة 5 آلاف جنيه على كل لاعب. الإيقاف في الدوري بس، وعطية مش ضمن الغيابات اللي الأهلي أعلنها لماتش النهاردة في الكونفدرالية.</p>
       <div class="disc-foot"><span class="disc-src">المصدر: بيان رابطة الأندية — تغطية اليوم السابع وفيلجول ويلاكورة، الجمعة 27 نوفمبر 2026</span><button class="share-mini" type="button" onclick="doShare(this,'عقوبات الجولة التاسعة','إيقاف مروان عطية (الأهلي) والونش (الزمالك) والكرتي (بيراميدز) ماتش واحد في الدوري لكل واحد فيهم بسبب تراكم الإنذارات، وغرامة 5 آلاف جنيه على كل لاعب — أخبار الكورة العالمية','شارك')">شارك</button></div>
     </div>
+
+    <section id="club-hub">
+      <h2 class="sec">فرقك</h2>
+      <p class="sec-sub">الماتش الجاي وآخر نتيجة لكل فريق، بتتجلب من قاعدة TheSportsDB مرة واحدة وقت فتح الصفحة. أسماء الفرق المنافسة بتظهر زي ما بتيجي من المصدر. اختار فريقك عشان يفضل في المقدمة كل ما تفتح.</p>
+      <div class="chips" id="hub-chips" role="group" aria-label="اختار فريقك">
+        <button class="chip" data-club="ahly" aria-pressed="false">الأهلي</button>
+        <button class="chip" data-club="zamalek" aria-pressed="false">الزمالك</button>
+        <button class="chip" data-club="pyramids" aria-pressed="false">بيراميدز</button>
+      </div>
+      <div class="hub-grid" id="hub-grid"><div class="live-empty">جاري جلب بيانات الفرق…</div></div>
+    </section>
 
     <h2 class="sec">أخبار مباشرة — الأحدث أولاً</h2>
     <div class="grid" id="live-grid">
@@ -1118,7 +1145,7 @@
       tableState.loaded[key] = Date.now();
       renderTable(lg, (d && d.table) || []);
       var w = document.getElementById('table-when');
-      if (w) w.textContent = 'آخر تحديث: ' + fmtClock(new Date());
+      if (w) w.textContent = 'المصدر: TheSportsDB · موسم ' + TABLE_SEASON + ' · وقت الجلب: ' + fmtClock(new Date());
     }).catch(function(){
       box.innerHTML = '<div class="live-empty">مش قادرين نجيب الترتيب دلوقتي. جرب «حدّث دلوقتي».</div>';
     });
@@ -1130,6 +1157,98 @@
     if (!tableState.loaded[tableState.league]) fetchTable(tableState.league);
   });
   document.getElementById('table-refresh').addEventListener('click', function(){ fetchTable(tableState.league); });
+
+  // Club hubs: next fixture + last result per club from free TSDB team endpoints,
+  // one fetch set per page load, plus follow-your-club pinning (localStorage only).
+  var HUB_CLUBS = [
+    { key: 'ahly', id: '138995', ar: 'الأهلي', en: 'Al Ahly' },
+    { key: 'zamalek', id: '138997', ar: 'الزمالك', en: 'Zamalek' },
+    { key: 'pyramids', id: '139838', ar: 'بيراميدز', en: 'Pyramids' }
+  ];
+  var HUB_LEAGUE_AR = {
+    'Egyptian Premier League': 'الدوري المصري',
+    'Egyptian Cup': 'كأس مصر',
+    'Egyptian Super Cup': 'السوبر المصري',
+    'CAF Champions League': 'دوري أبطال أفريقيا',
+    'CAF Confederation Cup': 'الكونفدرالية',
+    'CAF Super Cup': 'السوبر الأفريقي',
+    'FIFA Club World Cup': 'كأس العالم للأندية'
+  };
+  function hubLeagueAr(l){ return HUB_LEAGUE_AR[l] || l || ''; }
+  function hubKickoff(e){
+    var d = e.strTimestamp ? new Date(e.strTimestamp) : null;
+    if (!d || isNaN(d)) return '';
+    return fmtDateAr(d) + ' · ' + fmtTimeAr(d);
+  }
+  function hubNextRow(club, e){
+    if (!e) return '<div class="hub-row"><span class="hub-k">الماتش الجاي</span>مفيش ماتش مجدول في المصدر حاليًا</div>';
+    var home = (e.strHomeTeam === club.en);
+    var opp = home ? e.strAwayTeam : e.strHomeTeam;
+    return '<div class="hub-row"><span class="hub-k">الماتش الجاي</span>' +
+      'ضد <span class="hub-side">' + esc(opp || '') + '</span> (' + (home ? 'على أرضه' : 'برضه') + ')' +
+      '<small>' + esc(hubLeagueAr(e.strLeague)) + ' · ' + hubKickoff(e) + '</small></div>';
+  }
+  function hubLastRow(club, e){
+    if (!e) return '<div class="hub-row"><span class="hub-k">آخر نتيجة</span>مفيش نتيجة مسجلة في المصدر حاليًا</div>';
+    var hs = parseInt(e.intHomeScore, 10), as = parseInt(e.intAwayScore, 10);
+    if (isNaN(hs) || isNaN(as)) return '<div class="hub-row"><span class="hub-k">آخر نتيجة</span>النتيجة غير متاحة في المصدر</div>';
+    var home = (e.strHomeTeam === club.en);
+    var mine = home ? hs : as, theirs = home ? as : hs;
+    var res = mine > theirs ? ['فوز', 'res-w'] : (mine < theirs ? ['خسارة', 'res-l'] : ['تعادل', 'res-d']);
+    return '<div class="hub-row"><span class="hub-k">آخر نتيجة</span>' +
+      '<span class="hub-side">' + esc(e.strHomeTeam || '') + '</span> <span class="hub-score">' + hs + ' - ' + as + '</span> <span class="hub-side">' + esc(e.strAwayTeam || '') + '</span> <span class="' + res[1] + '">' + res[0] + '</span>' +
+      '<small>' + esc(hubLeagueAr(e.strLeague)) + '</small></div>';
+  }
+  function applyHubPref(){
+    var k = null;
+    try { k = localStorage.getItem('ak_hub_club'); } catch (e) {}
+    document.querySelectorAll('#hub-chips .chip').forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-club') === k ? 'true' : 'false'); });
+    var grid = document.getElementById('hub-grid');
+    if (!grid) return;
+    var cards = grid.querySelectorAll('.hub-card');
+    cards.forEach(function(card){
+      var mine = card.getAttribute('data-club') === k;
+      card.classList.toggle('mine', mine);
+      var badge = card.querySelector('.hub-badge');
+      if (mine && !badge){ var b = document.createElement('span'); b.className = 'hub-badge'; b.textContent = 'فريقك'; card.querySelector('h3').appendChild(b); }
+      if (!mine && badge) badge.remove();
+      if (mine) grid.insertBefore(card, grid.firstChild);
+    });
+  }
+  document.querySelectorAll('#hub-chips .chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      var k = c.getAttribute('data-club');
+      try { localStorage.setItem('ak_hub_club', k); } catch (e) {}
+      applyHubPref();
+    });
+  });
+  function renderHubs(perClub){
+    var grid = document.getElementById('hub-grid');
+    var h = '';
+    HUB_CLUBS.forEach(function(club){
+      var d = perClub[club.key] || {};
+      h += '<div class="hub-card" data-club="' + club.key + '"><h3>' + club.ar + '</h3>' +
+        hubNextRow(club, d.next) + hubLastRow(club, d.last) + '</div>';
+    });
+    grid.innerHTML = h;
+    applyHubPref();
+  }
+  function fetchHubs(){
+    var out = {};
+    Promise.all(HUB_CLUBS.map(function(club){
+      var n = fetchTimeout(TSDB_DIRECT + 'eventsnext.php?id=' + club.id, 9000).then(function(r){ return r.json(); }).catch(function(){ return null; });
+      var l = fetchTimeout(TSDB_DIRECT + 'eventslast.php?id=' + club.id, 9000).then(function(r){ return r.json(); }).catch(function(){ return null; });
+      return Promise.all([n, l]).then(function(res){
+        var nx = res[0] && res[0].events && res[0].events.length ? res[0].events[0] : null;
+        var ls = res[1] && res[1].results && res[1].results.length ? res[1].results[0] : null;
+        out[club.key] = { next: nx, last: ls };
+      });
+    })).then(function(){ renderHubs(out); }).catch(function(){
+      var grid = document.getElementById('hub-grid');
+      grid.innerHTML = '<div class="live-empty">مش قادرين نجيب بيانات الفرق دلوقتي.</div>';
+    });
+  }
+  fetchHubs();
 </script>
 <script>
 function doShare(b,title,txt,reset){var ok=function(){b.textContent='اتنسخ ✓';setTimeout(function(){b.textContent=reset},2000)};var cp=function(){if(navigator.clipboard){navigator.clipboard.writeText(txt+' '+location.href).then(ok).catch(function(){})}};if(navigator.share){navigator.share({title:title,text:txt,url:location.href}).catch(function(e){if(e&&e.name==='AbortError'){return}cp()})}else{cp()}}
