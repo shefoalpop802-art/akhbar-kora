@@ -1214,7 +1214,7 @@
     var home = (e.strHomeTeam === club.en);
     var opp = home ? e.strAwayTeam : e.strHomeTeam;
     return '<div class="hub-row"><span class="hub-k">الماتش الجاي</span>' +
-      'ضد <span class="hub-side">' + esc(opp || '') + '</span> (' + (home ? 'على أرضه' : 'برضه') + ')' + hubCountdown(e) +
+      'ضد <span class="hub-side">' + esc(opp || '') + '</span> (' + (home ? 'على أرضه' : 'خارج أرضه') + ')' + hubCountdown(e) +
       '<small>' + esc(hubLeagueAr(e.strLeague)) + ' · ' + hubKickoff(e) + '</small></div>';
   }
   function hubLastRow(club, e){
@@ -1272,7 +1272,7 @@
         if (d.next){
           var home = (d.next.strHomeTeam === club.en);
           var opp = home ? d.next.strAwayTeam : d.next.strHomeTeam;
-          txt = club.ar + ': الماتش الجاي ضد ' + (opp || '') + ' (' + (home ? 'على أرضه' : 'برضه') + ') — ' + hubLeagueAr(d.next.strLeague) + ' · ' + hubKickoff(d.next) + ' — أخبار الكورة العالمية';
+          txt = club.ar + ': الماتش الجاي ضد ' + (opp || '') + ' (' + (home ? 'على أرضه' : 'خارج أرضه') + ') — ' + hubLeagueAr(d.next.strLeague) + ' · ' + hubKickoff(d.next) + ' — أخبار الكورة العالمية';
         } else {
           txt = 'تابع أخبار ومواعيد ' + club.ar + ' — أخبار الكورة العالمية';
         }
