@@ -171,6 +171,8 @@
   .res-w{color:var(--green);font-weight:800}
   .res-l{color:var(--red);font-weight:800}
   .res-d{color:var(--gold);font-weight:800}
+  .hub-count{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--gold-soft);color:var(--gold);margin-inline-start:6px}
+  .hub-share{margin-top:10px}
   h2.sec{display:flex;align-items:center;gap:10px}
   .fb-follow{margin-inline-start:auto;font-size:13px;font-weight:800;background:var(--green);color:#fff;border-radius:8px;padding:4px 14px;text-decoration:none}
   .fb-follow:hover{opacity:.9}
@@ -1178,7 +1180,7 @@
     'FIFA Club World Cup': 'كأس العالم للأندية'
   };
   function hubLeagueAr(l){ return HUB_LEAGUE_AR[l] || l || ''; }
-  function hubKickoff(e){
+  function hubKickoffDate(e){
     var d = null;
     if (e.dateEvent){
       var t = (e.strTime && e.strTime !== '00:00:00') ? e.strTime : '12:00:00';
@@ -1187,15 +1189,32 @@
       var ts = e.strTimestamp;
       d = new Date(/Z$|[+-]\d{2}:?\d{2}$/.test(ts) ? ts : ts + 'Z');
     }
-    if (!d || isNaN(d.getTime ? d.getTime() : d)) return '';
-    return fmtDateAr(d) + ' · ' + fmtTimeAr(d);
+    if (!d || isNaN(d.getTime ? d.getTime() : d)) return null;
+    return d;
+  }
+  function hubKickoff(e){
+    var d = hubKickoffDate(e);
+    return d ? fmtDateAr(d) + ' · ' + fmtTimeAr(d) : '';
+  }
+  function hubCountdown(e){
+    var d = hubKickoffDate(e);
+    if (!d) return '';
+    var ms = d.getTime() - Date.now();
+    if (ms <= 0 || ms > 8*86400000) return '';
+    var days = Math.floor(ms / 86400000);
+    var txt;
+    if (days === 0) txt = 'النهاردة';
+    else if (days === 1) txt = 'بكرة';
+    else if (days === 2) txt = 'باقي يومين';
+    else txt = 'باقي ' + days + ' أيام';
+    return ' <span class="hub-count">' + txt + '</span>';
   }
   function hubNextRow(club, e){
     if (!e) return '<div class="hub-row"><span class="hub-k">الماتش الجاي</span>مفيش ماتش مجدول في المصدر حاليًا</div>';
     var home = (e.strHomeTeam === club.en);
     var opp = home ? e.strAwayTeam : e.strHomeTeam;
     return '<div class="hub-row"><span class="hub-k">الماتش الجاي</span>' +
-      'ضد <span class="hub-side">' + esc(opp || '') + '</span> (' + (home ? 'على أرضه' : 'برضه') + ')' +
+      'ضد <span class="hub-side">' + esc(opp || '') + '</span> (' + (home ? 'على أرضه' : 'برضه') + ')' + hubCountdown(e) +
       '<small>' + esc(hubLeagueAr(e.strLeague)) + ' · ' + hubKickoff(e) + '</small></div>';
   }
   function hubLastRow(club, e){
@@ -1241,6 +1260,26 @@
         hubNextRow(club, d.next) + hubLastRow(club, d.last) + '</div>';
     });
     grid.innerHTML = h;
+    grid.querySelectorAll('.hub-card').forEach(function(card){
+      var club = HUB_CLUBS.filter(function(c){ return c.key === card.getAttribute('data-club'); })[0];
+      var d = perClub[club.key] || {};
+      var b = document.createElement('button');
+      b.className = 'share-mini hub-share';
+      b.type = 'button';
+      b.textContent = 'شارك فريقك';
+      b.addEventListener('click', function(){
+        var txt;
+        if (d.next){
+          var home = (d.next.strHomeTeam === club.en);
+          var opp = home ? d.next.strAwayTeam : d.next.strHomeTeam;
+          txt = club.ar + ': الماتش الجاي ضد ' + (opp || '') + ' (' + (home ? 'على أرضه' : 'برضه') + ') — ' + hubLeagueAr(d.next.strLeague) + ' · ' + hubKickoff(d.next) + ' — أخبار الكورة العالمية';
+        } else {
+          txt = 'تابع أخبار ومواعيد ' + club.ar + ' — أخبار الكورة العالمية';
+        }
+        doShare(b, club.ar + ' — أخبار الكورة العالمية', txt, 'شارك فريقك');
+      });
+      card.appendChild(b);
+    });
     applyHubPref();
   }
   function fetchHubs(){
